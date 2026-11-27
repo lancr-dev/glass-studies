@@ -3,500 +3,683 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080d16" />
+    <meta name="theme-color" content="#060a12" />
     <meta
       name="description"
-      content="Explore the art of glassmorphism. Discover frosted surfaces, thoughtful layers, and an interactive CSS playground at Glass Studies."
+      content="Glass Studies is an interactive glassmorphism showcase: translucent surfaces, blurred backdrops, and a live CSS playground."
     />
-    <title>Glass Studies - Glassmorphism | Lance Ducante</title>
+    <meta name="author" content="Lance Ducante" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Glass Studies: A glassmorphism material study" />
+    <meta
+      property="og:description"
+      content="Translucent surfaces, blurred backdrops, and a live CSS playground. Explore glassmorphism through three interface studies."
+    />
+    <title>Glass Studies: A glassmorphism material study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="icon"
       type="image/svg+xml"
       sizes="any"
-      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%2235%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22%231b3f70%22%20stroke%3D%22%2389bdff%22%20stroke-width%3D%222%22%20transform%3D%22rotate(-12%2026.5%2028)%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2217%22%20width%3D%2233%22%20height%3D%2240%22%20rx%3D%227%22%20fill%3D%22%23ffab66%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23ffc08c%22%20stroke-width%3D%222%22%20transform%3D%22rotate(7%2038.5%2037)%22%2F%3E%3C%2Fsvg%3E"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%2235%22%20height%3D%2242%22%20rx%3D%229%22%20fill%3D%22%231b3f70%22%20stroke%3D%22%2389bdff%22%20stroke-width%3D%222%22%20transform%3D%22rotate(-12%2026.5%2028)%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2217%22%20width%3D%2233%22%20height%3D%2240%22%20rx%3D%229%22%20fill%3D%22%23ffab66%22%20fill-opacity%3D%22.8%22%20stroke%3D%22%23ffc08c%22%20stroke-width%3D%222%22%20transform%3D%22rotate(7%2038.5%2037)%22%2F%3E%3C%2Fsvg%3E"
     />
+    <script>
+      document.documentElement.classList.add('js');
+      if (location.hash) document.documentElement.classList.add('jump-start');
+    </script>
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <svg
-      class="svg-library"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
+
+    <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
-        <linearGradient id="sky" x2="0" y2="1">
-          <stop stop-color="#0b1730" />
-          <stop offset=".64" stop-color="#224779" />
-          <stop offset="1" stop-color="#7e635f" />
-        </linearGradient>
-        <linearGradient id="mountain-back" x2=".6" y2="1">
-          <stop stop-color="#365f98" />
-          <stop offset="1" stop-color="#1c3967" />
-        </linearGradient>
-        <linearGradient id="mountain-mid" x2=".6" y2="1">
-          <stop stop-color="#2d5590" />
-          <stop offset="1" stop-color="#162e54" />
-        </linearGradient>
-        <linearGradient id="mountain-front" x2="1" y2="1">
-          <stop stop-color="#1b3a67" />
-          <stop offset="1" stop-color="#080f20" />
-        </linearGradient>
-        <symbol id="landscape" viewBox="0 0 1400 760">
-          <path fill="url(#sky)" d="M0 0h1400v760H0z" />
-          <circle cx="1090" cy="165" r="67" fill="#ffab66" opacity=".76" />
+        <symbol id="scene" viewBox="0 0 1200 800">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#050a16" />
+              <stop offset=".38" stop-color="#0b1b34" />
+              <stop offset=".62" stop-color="#1e3558" />
+              <stop offset=".8" stop-color="#5a4d63" />
+              <stop offset="1" stop-color="#a86e5b" />
+            </linearGradient>
+            <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffe0b4" stop-opacity=".9" />
+              <stop offset=".28" stop-color="#ffc384" stop-opacity=".55" />
+              <stop offset="1" stop-color="#ff9d5c" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="ridge-far" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5b6d91" />
+              <stop offset="1" stop-color="#233450" />
+            </linearGradient>
+            <linearGradient id="ridge-mid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#314a70" />
+              <stop offset="1" stop-color="#142339" />
+            </linearGradient>
+            <linearGradient id="ridge-near" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#182840" />
+              <stop offset="1" stop-color="#080f1c" />
+            </linearGradient>
+            <linearGradient id="mist-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#cfe0ff" stop-opacity="0" />
+              <stop offset=".5" stop-color="#cfe0ff" stop-opacity=".16" />
+              <stop offset="1" stop-color="#cfe0ff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="800" fill="url(#sky)" />
+          <g fill="#d6e6ff" opacity=".55">
+            <circle cx="120" cy="92" r="1.4" />
+            <circle cx="218" cy="150" r="1" />
+            <circle cx="330" cy="78" r="1.6" />
+            <circle cx="452" cy="132" r="1" />
+            <circle cx="540" cy="64" r="1.2" />
+            <circle cx="660" cy="118" r="1" />
+            <circle cx="742" cy="58" r="1.5" />
+            <circle cx="1010" cy="96" r="1.2" />
+            <circle cx="1108" cy="160" r="1" />
+            <circle cx="980" cy="196" r=".9" />
+            <circle cx="386" cy="210" r=".9" />
+            <circle cx="156" cy="232" r="1.1" />
+          </g>
+          <circle cx="840" cy="300" r="310" fill="url(#sun-glow)" />
+          <circle cx="840" cy="300" r="54" fill="#ffd9a6" opacity=".92" />
+          <rect y="400" width="1200" height="220" fill="url(#mist-grad)" />
           <path
-            fill="#40567c"
-            d="m0 445 95-62 70 15 141-133 90 75 157-87 95 63 109-110 107 81 61-8 90 58 167-107 110 97 108-55v488H0Z"
+            fill="url(#ridge-far)"
+            d="M0 520 92 468 154 500 244 416 332 472 424 388 520 456 612 398 702 462 792 414 884 472 972 428 1062 482 1142 440 1200 470V800H0Z"
           />
           <path
-            fill="url(#mountain-back)"
-            d="m0 565 138-99 69 13 191-124 83 49 128-105 66 43 146-107 114 89 56-15 169 144 121-49 119 58v298H0Z"
+            fill="#e7f0ff"
+            opacity=".18"
+            d="m244 416 16 34-10-5-7 18-8-20-11 4Zm180-28 15 31-9-5-7 17-7-18-10 4Zm348 26 14 30-8-4-7 16-7-17-9 3Zm264 14 13 27-7-4-6 15-6-16-8 3Z"
           />
           <path
-            fill="#b7d5ff"
-            opacity=".4"
-            d="m609 299-59 113 125-70-29 4Z m212-64-96 118 104-40 58 1Z"
-          />
-          <path
-            fill="url(#mountain-mid)"
-            d="m0 641 180-54 161 23 181-111 140 48 146-125 134 45 135-103 113 58 210-94v432H0Z"
-          />
-          <path
-            fill="#ffb679"
-            opacity=".56"
-            d="m1077 364-135 103-134-45 100 74 107-49 89-14 86-11Z"
-          />
-          <path
-            fill="url(#mountain-front)"
-            d="M0 640c132-11 243 98 409 91 223-9 276-114 457-123 221-11 318-135 534-134v286H0Z"
-          />
-          <path
-            fill="#060b15"
-            opacity=".36"
-            d="M777 760c108-83 210-66 309-118 125-65 210-89 314-104v222Z"
-          />
-          <path
-            d="M1138 760c-77-50-125-53-105-76 19-22 95-31 64-48-22-12-21-25 13-38"
             fill="none"
-            stroke="#a9cfff"
-            stroke-width="3"
-            opacity=".45"
+            stroke="#ffc9a0"
+            stroke-width="1.4"
+            opacity=".16"
+            d="M0 520 92 468 154 500 244 416 332 472 424 388 520 456 612 398 702 462 792 414 884 472 972 428 1062 482 1142 440 1200 470"
           />
+          <path
+            fill="url(#ridge-mid)"
+            d="M0 606 86 566 176 606 268 522 358 586 456 512 566 580 658 532 766 596 858 548 958 606 1048 564 1138 616 1200 584V800H0Z"
+          />
+          <path
+            fill="url(#ridge-near)"
+            d="M0 688 122 646 214 676 324 604 434 672 544 624 656 686 766 640 886 696 996 654 1106 706 1200 670V800H0Z"
+          />
+          <path
+            fill="#05080f"
+            d="M0 760c180-38 300 2 470-24 180-28 292 24 462 2 120-16 202 8 268-4v66H0Z"
+          />
+          <path
+            fill="none"
+            stroke="#ffc08c"
+            stroke-width="2"
+            stroke-linecap="round"
+            opacity=".35"
+            d="M782 800c-14-52 34-78 62-108 22-24 14-44-10-62"
+          />
+          <g fill="none" stroke="#dfe9ff" stroke-width="2" stroke-linecap="round" opacity=".5">
+            <path d="M912 206c8-7 16-7 24 0" />
+            <path d="M948 190c7-6 14-6 21 0" />
+            <path d="M892 178c6-5 12-5 18 0" />
+          </g>
         </symbol>
+
         <symbol id="arrow" viewBox="0 0 24 24">
           <path d="M5 12h14m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol id="arrow-up-right" viewBox="0 0 24 24">
+          <path d="M7 17 17 7M8 7h9v9" />
+        </symbol>
+        <symbol id="arrow-up" viewBox="0 0 24 24">
+          <path d="M12 19V5m-6 6 6-6 6 6" />
         </symbol>
         <symbol id="layers" viewBox="0 0 24 24">
           <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />
         </symbol>
         <symbol id="sun" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="4" />
-          <path
-            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
-          />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+        </symbol>
+        <symbol id="timer" viewBox="0 0 24 24">
+          <circle cx="12" cy="13" r="8" />
+          <path d="M12 9v4l2.5 2M9 2h6" />
+        </symbol>
+        <symbol id="blur-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" opacity=".35" />
+          <circle cx="12" cy="12" r="5.5" opacity=".6" />
+          <circle cx="12" cy="12" r="2" />
+        </symbol>
+        <symbol id="copy" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="11" height="11" rx="2" />
+          <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24">
+          <path d="m5 12 5 5L20 7" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M6 18 18 6" />
+        </symbol>
+        <symbol id="menu" viewBox="0 0 24 24">
+          <path d="M4 8h16M4 16h16" />
+        </symbol>
+        <symbol id="spark" viewBox="0 0 24 24">
+          <path d="M12 2c.7 5.4 4.6 9.3 10 10-5.4.7-9.3 4.6-10 10-.7-5.4-4.6-9.3-10-10 5.4-.7 9.3-4.6 10-10Z" />
         </symbol>
       </defs>
     </svg>
 
-    <header class="site-header">
+    <div class="ambient" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <header class="site-header" id="site-header">
       <div class="header-inner container">
-        <a class="brand" href="#home" aria-label="Glass Studies home"
-          ><span class="brand-mark" aria-hidden="true"><i></i><i></i></span
-          >glass<span class="brand-light">studies</span
-          ><span class="brand-dot">.</span></a
-        >
+        <a class="brand" href="#home" aria-label="Glass Studies home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+          <span class="brand-name">glass<em>studies</em><span class="brand-dot">.</span></span>
+        </a>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Main">
+          <a class="nav-link" href="#about">The idea</a>
+          <a class="nav-link" href="#explore">Examples</a>
+          <a class="nav-link" href="#notes">Notes</a>
+          <a class="nav-cta" href="#playground">
+            Playground
+            <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg>
+          </a>
+        </nav>
+
         <button
           class="menu-toggle"
           type="button"
-          aria-label="Menu"
+          aria-label="Open menu"
           aria-controls="primary-nav"
           aria-expanded="false"
           aria-haspopup="dialog"
-          hidden
         >
-          <span aria-hidden="true">☰</span>
+          <svg class="icon" aria-hidden="true"><use href="#menu" /></svg>
         </button>
-        <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-          <a class="nav-link" href="#home" aria-current="location">Home</a>
-          <a class="nav-link" href="#about">The idea</a>
-          <a class="nav-link" href="#explore">Explore</a>
-          <a class="nav-playground" href="#playground"
-            >Try the playground
-            <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-          ></a>
-        </nav>
       </div>
     </header>
 
-    <dialog class="nav-drawer" aria-labelledby="drawer-title">
-      <div class="drawer-heading">
-        <h2 id="drawer-title">Navigation</h2>
-        <button
-          class="menu-close"
-          type="button"
-          aria-label="Close navigation"
-          autofocus
-        >
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m6 6 12 12M6 18 18 6" />
-          </svg>
+    <dialog class="nav-drawer" id="nav-drawer" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <p class="eyebrow" id="drawer-title">Menu</p>
+        <button class="menu-close" type="button" aria-label="Close menu" autofocus>
+          <svg class="icon" aria-hidden="true"><use href="#close" /></svg>
         </button>
       </div>
     </dialog>
 
     <main id="main">
       <section id="home" class="hero container" aria-labelledby="hero-title">
-        <svg
-          class="hero-landscape"
-          viewBox="0 0 1400 760"
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
-        >
-          <use href="#landscape" />
-        </svg>
-        <div class="hero-copy">
-          <p class="eyebrow">
-            <span class="status-dot"></span> A study in light &amp; layers
-          </p>
-          <h1 id="hero-title">
-            A little depth.<br />A whole new<br /><em>perspective.</em>
-          </h1>
-          <p class="hero-description">
-            Meet glassmorphism. A softer, more dimensional way to design for the
-            web. Where the background becomes part of the experience.
-          </p>
-          <a class="button button-primary" href="#explore"
-            >See through the ordinary
-            <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-          ></a>
-          <a class="hero-secondary" href="#about"
-            >Discover the design <span aria-hidden="true">↘</span></a
-          >
-        </div>
-        <div class="hero-specimen">
-          <span class="specimen-label">01 / THE GLASS EFFECT</span>
-          <div class="glass-surface specimen-card">
-            <div class="specimen-top">
-              <svg class="icon" aria-hidden="true"><use href="#layers" /></svg
-              ><span>Made of a little less.</span
-              ><span aria-hidden="true">↗</span>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow" data-reveal>
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              A material study · Backdrop blur
+            </p>
+            <h1 id="hero-title" data-reveal data-delay="1">
+              Glass that keeps the view <em>in focus</em>.
+            </h1>
+            <p class="hero-lede" data-reveal data-delay="2">
+              A glassmorphism showcase built from three ingredients: a translucent
+              surface, a blurred backdrop, and enough restraint to let the scene
+              do the talking.
+            </p>
+            <div class="hero-actions" data-reveal data-delay="3">
+              <a class="btn btn-primary" href="#explore">
+                Explore the studies
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </a>
+              <a class="btn btn-glass" href="#playground">
+                Open the playground
+                <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg>
+              </a>
             </div>
-            <p class="specimen-title">Less surface.<br />More feeling.</p>
-            <p>A window into what’s underneath.</p>
-            <div class="specimen-bottom">
-              <span><i></i> Translucent by nature</span
-              ><span aria-hidden="true">✳</span>
-            </div>
+            <ul class="hero-meta" data-reveal data-delay="4">
+              <li>HTML · CSS · JS</li>
+              <li>No dependencies</li>
+              <li>Accessible by default</li>
+            </ul>
           </div>
-          <div class="specimen-note">
-            <span aria-hidden="true">↖</span> The view stays. The details
-            soften.
-          </div>
-        </div>
-        <div class="hero-footnote">
-          <span>DESIGN WITH A DIFFERENT MATERIAL</span
-          ><span>Scroll to look closer <span aria-hidden="true">↓</span></span>
-        </div>
-      </section>
 
-      <div
-        class="material-strip container"
-        aria-label="The three qualities of glassmorphism"
-      >
-        <p>
-          <span class="strip-number">01</span
-          ><strong>Light passes through.</strong
-          ><span>Subtle transparency</span>
-        </p>
-        <p>
-          <span class="strip-number">02</span
-          ><strong>Details become atmosphere.</strong
-          ><span>Soft backdrop blur</span>
-        </p>
-        <p>
-          <span class="strip-number">03</span
-          ><strong>Everything finds its place.</strong
-          ><span>Thoughtful depth</span>
-        </p>
-      </div>
+          <div class="hero-visual" data-reveal data-delay="2">
+            <div class="hero-stage" id="hero-stage">
+              <div class="stage-frame">
+                <svg
+                  class="scene-media"
+                  viewBox="0 0 1200 800"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  <use href="#scene" />
+                </svg>
+              </div>
 
-      <section
-        id="about"
-        class="about-section container section-space"
-        aria-labelledby="about-title"
-      >
-        <div class="section-copy">
-          <p class="eyebrow section-eyebrow">01 — The idea</p>
-          <h2 id="about-title">
-            Not quite solid.<br />Not quite invisible.<br /><em
-              >Just enough.</em
-            >
-          </h2>
-          <p>
-            Think of a window on a cool morning. You can sense the world on the
-            other side, even as its details soften. Glassmorphism brings that
-            feeling to an interface.
-          </p>
-          <p>
-            Translucent surfaces, a blurred backdrop, and delicate edges work
-            together to create depth. The result feels light and connected to
-            its surroundings.
-          </p>
-          <a class="text-link" href="#playground"
-            >Get a feel for the material
-            <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-          ></a>
-        </div>
-        <figure class="anatomy">
-          <div class="anatomy-scene">
-            <svg
-              viewBox="0 0 1400 760"
-              preserveAspectRatio="xMidYMid slice"
-              aria-hidden="true"
-            >
-              <use href="#landscape" />
-            </svg>
-            <div class="anatomy-pane glass-surface">
-              <svg class="icon" aria-hidden="true"><use href="#layers" /></svg
-              ><span>A little clarity.<br />A little mystery.</span
-              ><small>The art is in the balance.</small>
+              <div class="glass specimen" data-tilt>
+                <div class="specimen-head">
+                  <span class="specimen-icon">
+                    <svg class="icon" aria-hidden="true"><use href="#layers" /></svg>
+                  </span>
+                  <span>Alpine forecast</span>
+                  <span class="live-dot">Live</span>
+                </div>
+                <p class="specimen-temp">18°<small>Mostly clear</small></p>
+                <svg class="sparkline" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#ffb26b" stop-opacity=".32" />
+                      <stop offset="1" stop-color="#ffb26b" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    fill="url(#spark-fill)"
+                    d="M0 34C24 30 36 38 60 32S96 20 120 26s36 8 60-4 36-8 60-4v30H0Z"
+                  />
+                  <path
+                    fill="none"
+                    stroke="#ffb26b"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    d="M0 34C24 30 36 38 60 32S96 20 120 26s36 8 60-4 36-8 60-4"
+                  />
+                </svg>
+                <div class="specimen-foot">
+                  <span>North ridge</span>
+                  <span>2,100 m</span>
+                </div>
+              </div>
+
+              <span class="glass stage-chip chip-blur">
+                <svg class="icon" aria-hidden="true"><use href="#blur-icon" /></svg>
+                blur 24px
+              </span>
+              <span class="glass stage-chip chip-fill">fill 48%</span>
             </div>
-            <span class="annotation annotation-one"
-              ><b>01</b> A world behind it</span
-            >
-            <span class="annotation annotation-two"
-              ><b>02</b> A softened view</span
-            >
-            <span class="annotation annotation-three"
-              ><b>03</b> An edge of light</span
-            >
-          </div>
-          <figcaption>
-            <span>THE ANATOMY OF GLASS</span
-            ><span>Three details. One material.</span>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section
-        id="explore"
-        class="explore-section section-space"
-        aria-labelledby="explore-title"
-      >
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow section-eyebrow">02 — In its element</p>
-              <h2 id="explore-title">A material. <em>Many moods.</em></h2>
-            </div>
-            <p>
-              A little glass can change the whole experience.<br />Explore where
-              it feels at home.
+            <p class="stage-caption">
+              <span>Live specimen</span>
+              <span>backdrop-filter: blur(24px)</span>
             </p>
           </div>
-          <div
-            class="example-picker"
-            role="group"
-            aria-label="Choose a glassmorphism example"
-            hidden
-          >
-            <button type="button" data-example="travel" aria-pressed="true">
-              <span aria-hidden="true">↗</span> A moment away
-            </button>
-            <button type="button" data-example="weather" aria-pressed="false">
-              <svg class="icon" aria-hidden="true"><use href="#sun" /></svg> A
-              clearer forecast
-            </button>
-            <button type="button" data-example="focus" aria-pressed="false">
-              <span aria-hidden="true">◷</span> Room to focus
-            </button>
+        </div>
+
+        <div class="hero-foot">
+          <span>Glassmorphism, studied</span>
+          <span class="scroll-cue">Scroll to explore</span>
+        </div>
+      </section>
+
+      <section id="about" class="section container" aria-labelledby="about-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>The idea</p>
+            <h2 id="about-title" data-reveal data-delay="1">
+              A surface between the content and its <em>surroundings</em>.
+            </h2>
           </div>
-          <div class="example-layout">
-            <div class="example-scene" data-mood="travel">
+          <p class="section-aside" data-reveal data-delay="2">
+            Blur, fill, border, and light: four decisions behind every surface.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p data-reveal>
+              Glassmorphism places interface elements over a scene using
+              transparency and a blurred backdrop. It is less a style than a
+              relationship: the surface borrows color and light from whatever sits
+              behind it.
+            </p>
+            <p data-reveal data-delay="1">
+              It works best for brief, high-priority information: a forecast, a
+              route, a timer.
+            </p>
+
+            <ul class="principles" data-reveal data-delay="2">
+              <li>
+                <div>
+                  <h3>Reveal, not obscure</h3>
+                  <p>
+                    The backdrop should remain recognizable. If the blur turns the
+                    scene into flat color, the effect has gone too far.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Contrast comes first</h3>
+                  <p>
+                    A translucent fill still needs a readable text color, a hairline
+                    border, and a solid fallback for browsers without blur.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Use it sparingly</h3>
+                  <p>
+                    One or two glass surfaces per view keep the hierarchy clear and
+                    the rendering cheap.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="anatomy" data-reveal data-delay="2">
+            <div class="anatomy-stage">
               <svg
-                class="example-landscape"
-                viewBox="0 0 1400 760"
+                class="scene-media"
+                viewBox="0 0 1200 800"
                 preserveAspectRatio="xMidYMid slice"
                 aria-hidden="true"
               >
-                <use href="#landscape" />
+                <use href="#scene" />
               </svg>
-              <span class="scene-label">FIELD NOTES / AN INTERFACE STUDY</span>
-              <article
-                class="glass-surface example-card"
-                id="example-preview"
-                aria-labelledby="example-card-title"
-              >
-                <p class="eyebrow" id="example-kicker">Somewhere slower</p>
-                <h3 id="example-card-title">Take the<br />scenic route.</h3>
-                <p id="example-card-description">
-                  Fresh air. Open trails. A little distance from the everyday.
-                </p>
-                <span class="example-card-bottom" id="example-card-bottom"
-                  >Alpine escape <span aria-hidden="true">↗</span></span
-                >
-              </article>
-              <span class="scene-caption"
-                >Imagined places. Real design possibilities.</span
-              >
+
+              <div class="glass anatomy-pane">
+                <span class="pane-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#layers" /></svg>
+                </span>
+                <p class="pane-title">Trailhead<br />2,100 m</p>
+              </div>
+
+              <span class="glass anatomy-tag tag-a">backdrop blur</span>
+              <span class="glass anatomy-tag tag-b">48% fill</span>
+              <span class="glass anatomy-tag tag-c">1px hairline</span>
+              <span class="glass anatomy-tag tag-d">inner light</span>
             </div>
-            <div class="example-story" aria-live="polite" aria-atomic="true">
-              <span class="study-number" id="study-number"
-                >Study 01 / Travel</span
-              >
-              <h3 id="study-title">
-                Keep the destination<br />in the picture.
-              </h3>
-              <p id="study-description">
-                A frosted panel gives the story a place to live without hiding
-                the landscape that makes you want to go.
+            <figcaption>
+              <span>Surface anatomy.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="explore" class="section container" aria-labelledby="explore-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>In context</p>
+            <h2 id="explore-title" data-reveal data-delay="1">
+              One material, three <em>moments</em>.
+            </h2>
+          </div>
+          <p class="section-aside" data-reveal data-delay="2">
+            Switch between the three studies to see how the surface behaves.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Glassmorphism examples" data-reveal>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="tab-travel"
+            aria-selected="true"
+            aria-controls="example-panel"
+            tabindex="0"
+            data-example="travel"
+          >
+            Travel
+          </button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="tab-weather"
+            aria-selected="false"
+            aria-controls="example-panel"
+            tabindex="-1"
+            data-example="weather"
+          >
+            Weather
+          </button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="tab-focus"
+            aria-selected="false"
+            aria-controls="example-panel"
+            tabindex="-1"
+            data-example="focus"
+          >
+            Focus
+          </button>
+        </div>
+
+        <div
+          class="example-panel"
+          id="example-panel"
+          role="tabpanel"
+          aria-labelledby="tab-travel"
+          data-reveal
+          data-delay="1"
+        >
+          <div class="example-stage" data-example="travel" id="example-stage">
+            <svg
+              class="scene-media"
+              viewBox="0 0 1200 800"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+            >
+              <use href="#scene" />
+            </svg>
+
+            <span class="glass scene-label" id="scene-label">Dusk ridge</span>
+
+            <article class="glass example-card" id="example-card">
+              <h3 id="example-card-title">Plan a scenic route</h3>
+              <p id="example-card-description">
+                Trail conditions and route details over a mountain view.
               </p>
-              <dl class="study-details">
-                <div>
-                  <dt>The glass</dt>
-                  <dd id="study-material">One calm, translucent overlay</dd>
-                </div>
-                <div>
-                  <dt>The purpose</dt>
-                  <dd id="study-purpose">Bring the view into the experience</dd>
-                </div>
-              </dl>
-              <a class="text-link" href="#playground"
-                >Make it your own
-                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-            </div>
+              <div class="example-card-foot">
+                <span id="example-card-meta">North ridge route</span>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="example-copy" aria-live="polite" aria-atomic="true">
+            <h3 id="study-title">Keep the destination visible</h3>
+            <p id="study-description">
+              Use a translucent panel for brief details like trail status and route
+              actions. The terrain stays present without competing with the text.
+            </p>
+            <dl class="study-details">
+              <div>
+                <dt>Surface</dt>
+                <dd id="study-material">Translucent fill · 20px blur</dd>
+              </div>
+              <div>
+                <dt>Use</dt>
+                <dd id="study-purpose">Overlay route status without hiding the view</dd>
+              </div>
+            </dl>
+            <a class="link" href="#playground">
+              Tune this surface
+              <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+            </a>
           </div>
         </div>
       </section>
 
-      <section
-        id="playground"
-        class="playground-section container section-space"
-        aria-labelledby="playground-title"
-      >
-        <div class="section-heading">
+      <section id="playground" class="section container" aria-labelledby="playground-title">
+        <div class="section-head">
           <div>
-            <p class="eyebrow section-eyebrow">03 — A little experimentation</p>
-            <h2 id="playground-title">Less theory. <em>More play.</em></h2>
+            <p class="eyebrow" data-reveal>Playground</p>
+            <h2 id="playground-title" data-reveal data-delay="1">
+              Tune the <em>glass</em>.
+            </h2>
           </div>
-          <p>
-            Move a slider. Change the atmosphere.<br />Find your own kind of
-            glass.
+          <p class="section-aside" data-reveal data-delay="2">
+            Adjust the blur, fill, and tint, then copy the CSS recipe.
           </p>
         </div>
-        <noscript
-          ><p class="notice">
-            Enable JavaScript to adjust the preview and generate your own CSS.
-            The rest of the showcase is ready to explore.
-          </p></noscript
-        >
-        <div class="playground-layout">
-          <div class="playground-scene" id="playground-scene" data-tone="blue">
+
+        <noscript>
+          <p class="notice">
+            Enable JavaScript to adjust the preview and generate your own CSS. The
+            rest of the showcase is ready to explore.
+          </p>
+        </noscript>
+
+        <div class="playground-shell">
+          <div class="playground-stage" id="playground-stage" data-tint="blue" data-reveal>
             <svg
-              viewBox="0 0 1400 760"
+              class="scene-media"
+              viewBox="0 0 1200 800"
               preserveAspectRatio="xMidYMid slice"
               aria-hidden="true"
             >
-              <use href="#landscape" />
+              <use href="#scene" />
             </svg>
-            <span class="scene-label">YOUR MATERIAL, IN REAL TIME</span>
-            <div class="glass-surface live-glass" id="live-glass">
-              <svg class="icon" aria-hidden="true"><use href="#layers" /></svg>
-              <p>Clearly<br /><em>something else.</em></p>
-              <span>A little light changes everything.</span>
+
+            <span class="glass scene-label">Live preview</span>
+
+            <div class="glass live-glass" id="live-glass">
+              <div class="live-head">
+                <svg class="icon" aria-hidden="true"><use href="#layers" /></svg>
+                Route conditions
+              </div>
+              <p class="live-temp">18°</p>
+              <p class="live-sub">Mostly clear</p>
+              <div class="live-foot">
+                <span>North ridge</span>
+                <span>2,100 m</span>
+              </div>
             </div>
-            <span class="scene-caption" id="preview-caption"
-              >24px blur · 48% opacity · blue tint</span
-            >
+
+            <p class="glass preview-caption" id="preview-caption">
+              24px blur · 48% fill · blue tint
+            </p>
           </div>
-          <form class="playground-controls" id="glass-controls">
-            <div class="controls-heading">
-              <h3>The material lab</h3>
-              <button type="reset" class="reset-button" disabled>
-                Reset <span aria-hidden="true">↺</span>
+
+          <form class="glass controls" id="glass-controls" data-reveal data-delay="1">
+            <div class="controls-head">
+              <h3>Surface settings</h3>
+              <button class="reset" type="reset">Reset</button>
+            </div>
+
+            <div class="presets" role="group" aria-label="Surface presets">
+              <button class="preset" type="button" data-preset="clear" aria-pressed="false">
+                Clear
+              </button>
+              <button class="preset" type="button" data-preset="frosted" aria-pressed="true">
+                Frosted
+              </button>
+              <button class="preset" type="button" data-preset="dense" aria-pressed="false">
+                Dense
               </button>
             </div>
-            <div class="range-control">
-              <label for="blur"
-                >Backdrop blur
-                <output id="blur-value" for="blur">24px</output></label
-              ><input
+
+            <div class="control">
+              <div class="control-head">
+                <label for="blur">Backdrop blur</label>
+                <output id="blur-value" for="blur">24px</output>
+              </div>
+              <input
                 type="range"
                 id="blur"
                 name="blur"
                 min="0"
                 max="40"
                 value="24"
-                disabled
+                step="1"
+                aria-describedby="blur-help"
               />
-              <p>From a clear window to a frosted surface.</p>
+              <p id="blur-help">From a clear window to a frosted surface.</p>
             </div>
-            <div class="range-control">
-              <label for="opacity"
-                >Surface opacity
-                <output id="opacity-value" for="opacity">48%</output></label
-              ><input
+
+            <div class="control">
+              <div class="control-head">
+                <label for="opacity">Surface fill</label>
+                <output id="opacity-value" for="opacity">48%</output>
+              </div>
+              <input
                 type="range"
                 id="opacity"
                 name="opacity"
-                min="25"
+                min="20"
                 max="85"
                 value="48"
-                disabled
+                step="1"
+                aria-describedby="opacity-help"
               />
-              <p>A little atmosphere, or a little more privacy.</p>
+              <p id="opacity-help">A little atmosphere, or a little more privacy.</p>
             </div>
-            <fieldset class="tint-options" disabled>
+
+            <fieldset class="tint-field">
               <legend>A hint of color</legend>
-              <label
-                ><input type="radio" name="tint" value="blue" checked /><span
-                  class="swatch swatch-blue"
-                ></span
-                >Blue</label
-              ><label
-                ><input type="radio" name="tint" value="orange" /><span
-                  class="swatch swatch-orange"
-                ></span
-                >Orange</label
-              ><label
-                ><input type="radio" name="tint" value="white" /><span
-                  class="swatch swatch-white"
-                ></span
-                >White</label
-              >
+              <div class="tints">
+                <label class="tint">
+                  <input type="radio" name="tint" value="blue" checked />
+                  <span class="tint-pill"><span class="swatch swatch-blue"></span>Blue</span>
+                </label>
+                <label class="tint">
+                  <input type="radio" name="tint" value="orange" />
+                  <span class="tint-pill"><span class="swatch swatch-orange"></span>Orange</span>
+                </label>
+                <label class="tint">
+                  <input type="radio" name="tint" value="neutral" />
+                  <span class="tint-pill"><span class="swatch swatch-neutral"></span>Neutral</span>
+                </label>
+              </div>
             </fieldset>
-            <button
-              type="button"
-              id="copy-css"
-              class="button button-primary"
-              disabled
-            >
-              Copy your CSS <span aria-hidden="true">⧉</span>
+
+            <button class="btn btn-primary copy-btn" type="button" id="copy-css">
+              <span class="copy-label">Copy the CSS</span>
+              <span class="copy-icons" aria-hidden="true">
+                <svg class="icon icon-copy"><use href="#copy" /></svg>
+                <svg class="icon icon-check"><use href="#check" /></svg>
+              </span>
             </button>
             <p class="copy-status" id="copy-status" role="status">
-              A small recipe. Ready for your next idea.
+              Adjust the controls to update the recipe.
             </p>
+
             <details class="code-details">
-              <summary>
-                Look under the surface <span aria-hidden="true">+</span>
-              </summary>
+              <summary>View generated CSS</summary>
               <pre><code id="css-output">.glass {
   background: #0f2039;
   color: #f5f7ff;
-  border: 1px solid rgb(185 214 255 / 30%);
-  border-radius: 16px;
-  box-shadow: 0 12px 32px rgb(0 0 0 / 32%);
+  border: 1px solid rgb(185 214 255 / 18%);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 16%),
+    0 30px 60px -28px rgb(0 0 0 / 70%);
 }
 
 @supports (backdrop-filter: blur(1px)) or
   (-webkit-backdrop-filter: blur(1px)) {
   .glass {
     background: rgb(15 32 57 / 48%);
-    -webkit-backdrop-filter: blur(24px);
-    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+  }
+}
+
+@media (forced-colors: active) {
+  .glass {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }</code></pre>
             </details>
@@ -504,97 +687,135 @@
         </div>
       </section>
 
-      <section
-        class="questions-section container section-space"
-        aria-labelledby="questions-title"
-      >
-        <div>
-          <p class="eyebrow section-eyebrow">04 — A clearer picture</p>
-          <h2 id="questions-title">Beyond the<br /><em>good looks.</em></h2>
-          <p>Good design has a reason for every layer.</p>
-        </div>
-        <div class="questions">
-          <details>
-            <summary>
-              What makes it different from neumorphism?<span aria-hidden="true"
-                >+</span
-              >
-            </summary>
-            <p>
-              Neumorphism uses light and dark shadows to make elements look
-              pressed into, or raised from, a solid surface. Glassmorphism uses
-              translucent layers and backdrop blur to reveal the environment
-              behind an element. One feels sculpted; the other feels layered.
+      <section id="notes" class="section container" aria-labelledby="notes-title">
+        <div class="notes-grid">
+          <div class="notes-intro">
+            <p class="eyebrow" data-reveal>Notes</p>
+            <h2 id="notes-title" data-reveal data-delay="1">Design <em>questions</em>.</h2>
+            <p data-reveal data-delay="2">
+              Practical guidance for using translucent surfaces without sacrificing
+              clarity, contrast, or performance.
             </p>
-          </details>
-          <details>
-            <summary>
-              Where does glass work best?<span aria-hidden="true">+</span>
-            </summary>
-            <p>
-              Use it when the background adds context: navigation over a
-              photograph, a forecast over a landscape, or a small control panel
-              over a creative workspace. For long articles and dense
-              information, a solid surface usually makes reading easier.
+            <p class="note" data-reveal data-delay="3">
+              Rule of thumb: 16 to 28px of blur, paired with a fill dark enough to
+              keep text above 4.5:1 contrast.
             </p>
-          </details>
-          <details>
-            <summary>
-              Can beautiful glass be accessible?<span aria-hidden="true"
-                >+</span
-              >
-            </summary>
-            <p>
-              Yes, when readability comes first. Give text enough contrast,
-              strengthen the surface fill over busy backgrounds, keep keyboard
-              focus visible, and provide solid backgrounds for high contrast
-              settings or browsers without blur support.
-            </p>
-          </details>
-          <details>
-            <summary>
-              Does it need a framework or a library?<span aria-hidden="true"
-                >+</span
-              >
-            </summary>
-            <p>
-              No. A translucent background, a thin border, a gentle shadow, and
-              the CSS backdrop-filter property are enough. Keep the number of
-              blurred surfaces small, especially on mobile, and include a
-              readable solid fallback. This entire showcase uses HTML, CSS, and
-              JavaScript.
-            </p>
-          </details>
+          </div>
+
+          <div class="faq" data-reveal data-delay="1">
+            <details>
+              <summary>
+                <span>How does it differ from neumorphism?</span>
+                <span class="q-icon" aria-hidden="true"></span>
+              </summary>
+              <p>
+                Neumorphism uses light and dark shadows to make elements look pressed
+                into, or raised from, a solid surface. Glassmorphism uses translucent
+                layers and backdrop blur to reveal the environment behind an element.
+                One feels sculpted; the other feels layered.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>Why does my glass look muddy?</span>
+                <span class="q-icon" aria-hidden="true"></span>
+              </summary>
+              <p>
+                The effect depends on what sits behind it. Put glass over a scene with
+                contrast and color variation; over a flat background, the blur has
+                nothing to soften and the surface reads as a plain translucent box.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>Where does glass work best?</span>
+                <span class="q-icon" aria-hidden="true"></span>
+              </summary>
+              <p>
+                Use it when the background adds context: navigation over a photograph,
+                a forecast over a landscape, or a small control panel over a creative
+                workspace. For long articles and dense information, a solid surface
+                usually makes reading easier.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>Can translucent surfaces be accessible?</span>
+                <span class="q-icon" aria-hidden="true"></span>
+              </summary>
+              <p>
+                Yes, when readability comes first. Give text enough contrast,
+                strengthen the surface fill over busy backgrounds, keep keyboard focus
+                visible, and provide solid backgrounds for high contrast settings or
+                browsers without blur support.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>Does it need a framework or library?</span>
+                <span class="q-icon" aria-hidden="true"></span>
+              </summary>
+              <p>
+                No. A translucent background, a thin border, a gentle shadow, and the
+                CSS backdrop-filter property are enough. This entire showcase uses
+                HTML, CSS, and JavaScript.
+              </p>
+            </details>
+          </div>
         </div>
       </section>
 
-      <section
-        class="closing-section container"
-        aria-labelledby="closing-title"
-      >
-        <div>
-          <p class="eyebrow">A fresh way to see things</p>
-          <h2 id="closing-title">Make room for <em>what’s underneath.</em></h2>
+      <section class="closing container" aria-labelledby="closing-title">
+        <div class="closing-card" data-reveal>
+          <div class="closing-inner">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> The recipe</p>
+            <h2 id="closing-title">Take the surface <em>with you</em>.</h2>
+            <p>
+              Use the same restraint on your own pages: one surface, a clear purpose,
+              and a scene worth revealing.
+            </p>
+            <div class="closing-actions">
+              <a class="btn btn-primary" href="#playground">
+                Open the playground
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </a>
+              <a class="btn btn-glass" href="#notes">
+                Read the notes
+                <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg>
+              </a>
+            </div>
+          </div>
+          <span class="closing-mark" aria-hidden="true">
+            <svg class="icon"><use href="#spark" /></svg>
+          </span>
         </div>
-        <a class="button button-primary" href="#playground"
-          >Create a little glass
-          <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-        ></a>
       </section>
     </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home" aria-label="Glass Studies home">
+            <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+            <span class="brand-name">glass<em>studies</em><span class="brand-dot">.</span></span>
+          </a>
+          <p>An exploration of light, layers, and thoughtful interfaces.</p>
+        </div>
 
-    <footer class="site-footer container">
-      <a class="brand" href="#home"
-        >glass<span class="brand-light">studies</span
-        ><span class="brand-dot">.</span></a
-      >
-      <p>
-        An exploration of light, layers &amp; thoughtful interfaces. &copy;
-        Lance Ducante
-      </p>
-      <a class="footer-top" href="#home"
-        >Back to the top <span aria-hidden="true">↑</span></a
-      >
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="#about">The idea</a>
+          <a href="#explore">Examples</a>
+          <a href="#playground">Playground</a>
+          <a href="#notes">Notes</a>
+        </nav>
+
+        <div class="footer-meta">
+          <p>© <span id="year">2026</span> Lance Ducante</p>
+          <a class="footer-top" href="#home">
+            Back to the top
+            <svg class="icon" aria-hidden="true"><use href="#arrow-up" /></svg>
+          </a>
+        </div>
+      </div>
     </footer>
   </body>
 </html>
